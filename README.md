@@ -5,6 +5,18 @@
 
 A real-time computer vision application that creates an invisibility cloak effect using OpenCV and Flask. Capture a background image and then hold up an object of a specified color to see it become invisible!
 
+## Browser version (`web/`)
+
+A rewrite that runs entirely in the browser: no Python, no server, and the video never leaves your device. It's plain HTML and JavaScript with no build step.
+
+- Pick the cloak colour by clicking it in the video, or use a preset.
+- Hue is matched as a distance around the colour wheel, so red works on both sides of 0° without a special case. The Python version applied a tolerance of 100 to OpenCV's 0-179 hue range, which matched almost every saturated colour; the browser version defaults to 15°.
+- The mask is feathered and despeckled with one box blur, so the edges don't flicker.
+
+Run it locally: `cd web && python -m http.server 5190`, then open http://localhost:5190 (camera access needs localhost or https).
+Tests: `cd web && node --test`.
+Deploy: a static site with `web/` as the root directory.
+
 ## Features
 
 - **Real-time video processing** with OpenCV

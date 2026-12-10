@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Invisibility Cloak</title>
+    <meta
+      name="description"
+      content="Hold up anything of one colour and your webcam makes it disappear. Runs in your browser; the video never leaves your device."
+    />
+    <meta name="theme-color" content="#0d0f1a" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧙</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Invisibility Cloak</h1>
+      <p class="tagline">Hold up anything of one colour. It disappears.</p>
+    </header>
+
+    <main>
+      <section class="stage" aria-label="Camera">
+        <canvas id="view" width="640" height="480" aria-label="Camera view with the cloak effect"></canvas>
+        <div class="overlay" id="overlay">
+          <p id="overlayText">Your camera stays on this device. Nothing is uploaded.</p>
+          <button class="primary" id="startBtn" type="button">Turn on camera</button>
+        </div>
+        <div class="countdown" id="countdown" aria-live="assertive" hidden></div>
+        <p class="hint" id="hint" hidden>Click the cloak in the video to pick its colour.</p>
+      </section>
+
+      <aside class="panel">
+        <ol class="steps">
+          <li id="step1">
+            <span class="num">1</span>
+            <div>
+              <h2>Capture the background</h2>
+              <p>Step out of the frame. You get 3 seconds.</p>
+              <button id="bgBtn" type="button" disabled>Capture background</button>
+            </div>
+          </li>
+          <li id="step2">
+            <span class="num">2</span>
+            <div>
+              <h2>Pick the cloak colour</h2>
+              <p>Click your cloth in the video, or pick a house colour.</p>
+              <div class="swatches" id="swatches" role="group" aria-label="Preset colours"></div>
+              <div class="picked">
+                <span class="chip" id="pickedChip" aria-hidden="true"></span>
+                <span id="pickedName">No colour yet</span>
+              </div>
+            </div>
+          </li>
+          <li id="step3">
+            <span class="num">3</span>
+            <div>
+              <h2>Tune it</h2>
+              <label for="tol">Tolerance <output id="tolOut">15°</output></label>
+              <input id="tol" type="range" min="5" max="45" value="15" />
+              <label for="sat">Ignore dull colours below <output id="satOut">35%</output></label>
+              <input id="sat" type="range" min="10" max="80" value="35" />
+              <label class="check"><input id="maskToggle" type="checkbox" /> Show what the cloak sees</label>
+            </div>
+          </li>
+        </ol>
+
+        <div class="actions">
+          <button id="snapBtn" type="button" disabled>Save a photo</button>
+          <button id="flipBtn" type="button" hidden>Switch camera</button>
+          <button id="stopBtn" type="button" disabled>Turn off camera</button>
+        </div>
+        <p class="stats" aria-live="off"><span id="fps">-- fps</span> · <span id="coverage">0% cloaked</span></p>
+        <p class="status" id="status" role="status"></p>
+      </aside>
+    </main>
+
+    <footer>
+      <p>
+        A browser port of my <a href="https://github.com/haidangve/Invisible-Cloak">Python and OpenCV original</a>,
+        by <a href="https://github.com/haidangve">Kai Nguyen</a>. Works best with a plain wall and a bright, solid cloth.
+      </p>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
